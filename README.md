@@ -15,6 +15,13 @@ Enter a player name, select a difficulty, and click **Start**. Click a building 
 
 The Gradle wrapper downloads build dependencies on the first run. The desktop client connects to the local server at `http://localhost:8080/api`. Saved games are written to a `saved-games/` folder by the server. The leaderboard lasts for the current server run.
 
+## Live API demo
+
+The Spring Boot server is hosted on Render.
+
+- **API base URL** `https://knox-campus-survival-api.onrender.com/api`
+- **Example request** [GET /api/locations](https://knox-campus-survival-api.onrender.com/api/locations) returns the campus locations.
+
 ## Build and test
 
 Run `.\gradlew.bat build` on Windows or `sh ./gradlew build` on macOS or Linux. The build compiles both modules and runs the server tests.
