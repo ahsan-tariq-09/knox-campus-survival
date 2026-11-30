@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: knox-campus-survival-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/locations

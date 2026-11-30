@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+allprojects {
+    group = 'edu.knox'
+    version = '1.0.0'
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release.set(21)
+    }
+}
+
+tasks.register('runServer') {
+    group = 'application'
+    description = 'Runs the Spring Boot REST server.'
+    dependsOn ':server:bootRun'
+}
+
+tasks.register('runClient') {
+    group = 'application'
+    description = 'Runs the Swing desktop client.'
+    dependsOn ':client:run'
+}
+
+tasks.register('run') {
+    group = 'application'
+    description = 'Runs the Swing desktop client. Start the server first with gradle runServer.'
+    dependsOn ':client:run'
+}
